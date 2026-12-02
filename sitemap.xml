@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://olglory.com/</loc></url>
-  <url><loc>https://olglory.com/citrus</loc></url>
-  <url><loc>https://olglory.com/citrus-zero</loc></url>
-  <url><loc>https://olglory.com/mixed-berry</loc></url>
-  <url><loc>https://olglory.com/our-story</loc></url>
-  <url><loc>https://olglory.com/news</loc></url>
-  <url><loc>https://olglory.com/news/our-story-so-far</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://www.olglory.com/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.olglory.com/citrus</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.olglory.com/citrus-zero</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.olglory.com/mixed-berry</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.olglory.com/our-story</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.olglory.com/news</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.olglory.com/news/our-story-so-far</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>
