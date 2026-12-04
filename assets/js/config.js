@@ -19,6 +19,11 @@ window.OG_CONFIG = {
   // and does NOT save anything.
   newsletterAction: "",
 
+  // "Request Ol' Glory near you" form → Google Sheet.
+  // Paste the Apps Script web app URL (ends in /exec). Empty = the form
+  // shows "Requests open soon" and does NOT save anything.
+  interestFormAction: "",
+
   // Where wholesale / retail inquiries go (shown as an email link).
   contactEmail: "",
 

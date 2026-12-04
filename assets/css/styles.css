@@ -532,3 +532,35 @@ main > .section:not(.section-bone):not(.section-red):not(.news-hero),
 /* "Spotted in the wild" card: solid navy panel so the texture doesn't show through (Garrett, Nov 24) */
 .cta-outline { background: #0b1b3f; }
 /* ===== END sitewide background ===== */
+
+/* ===== Request Ol' Glory near you (interest form) ===== */
+.request-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 56px; align-items: start; }
+.request-intro p { color: var(--ink-soft); }
+.request-intro .request-small { font-size: 17px; }
+.request-form { background: var(--white); border-top: 8px solid var(--red); padding: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; color: var(--navy); }
+.request-form .field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.request-form .field-full { grid-column: 1 / -1; }
+.request-form .label { font-size: 15px; }
+.request-form .label em { font-style: normal; font-weight: 600; letter-spacing: .04em; text-transform: none; color: var(--ink-soft); }
+.request-form input[type=text], .request-form input[type=email], .request-form select, .request-form textarea {
+  width: 100%; min-width: 0; min-height: 52px; padding: 12px 14px; border: 2px solid var(--navy); border-radius: 0;
+  background: var(--white); color: var(--navy); font: inherit; font-size: 17px;
+}
+.request-form textarea { min-height: 96px; resize: vertical; }
+.request-form [aria-invalid="true"] { border-color: var(--red); box-shadow: 0 0 0 2px rgba(215,38,46,.25); }
+.choice-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; border: 2px solid var(--navy); cursor: pointer; font-weight: 600; }
+.choice input { width: 18px; height: 18px; accent-color: var(--red); margin: 0; }
+.choice:has(input:checked) { background: var(--navy); color: var(--white); }
+.consent { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45; color: var(--ink-soft); cursor: pointer; }
+.consent input { width: 20px; height: 20px; margin: 2px 0 0; flex-shrink: 0; accent-color: var(--red); }
+.request-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.request-submit .form-note { flex: 1 1 220px; font-weight: 600; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cta-outline .btn-row { gap: 12px; }
+@media (max-width: 640px) {
+  .request-form { grid-template-columns: 1fr; padding: 26px 20px; }
+  .request-submit .btn { width: 100%; }
+}
+.section-bone .text-red { text-shadow: none; } /* the navy edge is only for textured blue sections */
+/* ===== END request form ===== */

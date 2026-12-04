@@ -38,7 +38,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&amp;family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261124h">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261204">
 <script>if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("anim-ok")</script>
 <script type="application/ld+json">
 {
@@ -207,7 +207,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="cta-card cta-outline">
       <h2 class="display display-md">Spotted in the wild</h2>
       <p>Grab a cold one at gas stations, gyms and grocers in 42 states. Usually $1.99 a can. Don’t see it at your local spot? Ask them to stock it.</p>
-      <div class="btn-row"><a class="btn btn-white" data-contact href="#">Retail &amp; wholesale inquiries</a></div>
+      <div class="btn-row"><a class="btn btn-red" href="#request">Request it near you</a><a class="btn btn-white" data-contact href="#">Retail &amp; wholesale inquiries</a></div>
       <picture class="find-photo">
         <source type="image/webp" srcset="assets/img/ol-glory-cooler-640.webp 640w, assets/img/ol-glory-cooler-900.webp 900w" sizes="(max-width: 760px) 100vw, 600px">
         <img src="assets/img/ol-glory-cooler-900.jpg" srcset="assets/img/ol-glory-cooler-640.jpg 640w, assets/img/ol-glory-cooler-900.jpg 900w" sizes="(max-width: 760px) 100vw, 600px" alt="A hand grabbing a cold, condensation-covered can of Ol’ Glory Citrus from a store cooler" width="900" height="900" loading="lazy">
@@ -231,6 +231,96 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </section>
+<!-- ===== REQUEST OL' GLORY NEAR YOU (interest form → Google Sheet) ===== -->
+<section class="section section-bone" id="request">
+  <div class="container request-grid">
+    <div class="request-intro stack">
+      <p class="eyebrow" style="color:var(--red)">Not in your cooler yet?</p>
+      <h2 class="display display-lg">Bring Ol’ Glory<br><span class="text-red">to your town.</span></h2>
+      <p>Tell us where you want it. We pass every request to our distributor, and enough requests from one area is how Ol’ Glory lands on new shelves.</p>
+      <p class="request-small">Own or buy for a store? Pick “Store owner or buyer” and our distributor can reach out about stocking it.</p>
+    </div>
+    <form class="request-form" data-interest novalidate>
+      <input type="hidden" name="form" value="retail-request">
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="field field-full">
+        <span class="label">I am a</span>
+        <div class="choice-row" role="radiogroup" aria-label="I am a">
+          <label class="choice"><input type="radio" name="role" value="Fan who wants to buy it" required checked> <span>Fan who wants to buy it</span></label>
+          <label class="choice"><input type="radio" name="role" value="Store owner or buyer"> <span>Store owner or buyer</span></label>
+        </div>
+      </div>
+      <label class="field field-full"><span class="label">Name</span><input name="name" type="text" autocomplete="name" required maxlength="120"></label>
+      <label class="field field-full"><span class="label">Email</span><input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com"></label>
+      <label class="field"><span class="label">City</span><input name="city" type="text" autocomplete="address-level2" required maxlength="80"></label>
+      <label class="field"><span class="label">State</span>
+        <select name="state" autocomplete="address-level1" required>
+          <option value="">Choose…</option>
+            <option>Alabama</option>
+            <option>Alaska</option>
+            <option>Arizona</option>
+            <option>Arkansas</option>
+            <option>California</option>
+            <option>Colorado</option>
+            <option>Connecticut</option>
+            <option>Delaware</option>
+            <option>District of Columbia</option>
+            <option>Florida</option>
+            <option>Georgia</option>
+            <option>Hawaii</option>
+            <option>Idaho</option>
+            <option>Illinois</option>
+            <option>Indiana</option>
+            <option>Iowa</option>
+            <option>Kansas</option>
+            <option>Kentucky</option>
+            <option>Louisiana</option>
+            <option>Maine</option>
+            <option>Maryland</option>
+            <option>Massachusetts</option>
+            <option>Michigan</option>
+            <option>Minnesota</option>
+            <option>Mississippi</option>
+            <option>Missouri</option>
+            <option>Montana</option>
+            <option>Nebraska</option>
+            <option>Nevada</option>
+            <option>New Hampshire</option>
+            <option>New Jersey</option>
+            <option>New Mexico</option>
+            <option>New York</option>
+            <option>North Carolina</option>
+            <option>North Dakota</option>
+            <option>Ohio</option>
+            <option>Oklahoma</option>
+            <option>Oregon</option>
+            <option>Pennsylvania</option>
+            <option>Rhode Island</option>
+            <option>South Carolina</option>
+            <option>South Dakota</option>
+            <option>Tennessee</option>
+            <option>Texas</option>
+            <option>Utah</option>
+            <option>Vermont</option>
+            <option>Virginia</option>
+            <option>Washington</option>
+            <option>West Virginia</option>
+            <option>Wisconsin</option>
+            <option>Wyoming</option>
+        </select>
+      </label>
+      <label class="field"><span class="label">ZIP code</span><input name="zip" type="text" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}" maxlength="5"></label>
+      <label class="field"><span class="label">Preferred store <em>(optional)</em></span><input name="store" type="text" maxlength="120" placeholder="Store name and street"></label>
+      <label class="field field-full"><span class="label">Anything else? <em>(optional)</em></span><textarea name="message" rows="3" maxlength="1000"></textarea></label>
+      <label class="consent field-full"><input type="checkbox" name="consent" value="Yes" required> <span>OK to share my request with Ol’ Glory’s distributor so they can follow up. We won’t sell your info.</span></label>
+      <div class="field-full request-submit">
+        <button class="btn btn-red" type="submit">Request Ol’ Glory</button>
+        <p class="form-note" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+<!-- ===== END REQUEST FORM ===== -->
 <!-- ===== FAQ SECTION (paste just above </main>) ===== -->
 <section class="og-faq" id="faq">
   <div class="container">
@@ -385,7 +475,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>© <span data-year>2026</span> Ol’ Glory Energy · olglory.com</p>
   </div>
 </footer>
-<script src="assets/js/config.js"></script>
-<script src="assets/js/main.js?v=20261124h"></script>
+<script src="assets/js/config.js?v=20261204"></script>
+<script src="assets/js/main.js?v=20261204"></script>
 </body>
 </html>

@@ -73,6 +73,39 @@
     });
   });
 
+  // Retail request form → Google Sheet (Apps Script web app URL in config.js)
+  document.querySelectorAll('form[data-interest]').forEach(function (form) {
+    var note = form.querySelector('.form-note');
+    var btn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = null;
+      form.querySelectorAll('[required]').forEach(function (el) {
+        var ok = el.type === 'checkbox' ? el.checked : el.checkValidity() && String(el.value).trim() !== '';
+        if (el.type !== 'radio') el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (!ok && !bad) bad = el;
+      });
+      if (bad) {
+        note.textContent = bad.name === 'consent' ? 'Please check the box so we can pass this to our distributor.' : 'A few fields need a look. Check the ones outlined in red.';
+        bad.focus();
+        return;
+      }
+      if (form.company_website && form.company_website.value) { form.reset(); note.textContent = 'Thanks! Request received.'; return; }
+      if (!cfg.interestFormAction) { note.textContent = 'Requests open soon. Check back shortly.'; return; }
+      var data = new URLSearchParams(new FormData(form));
+      data.append('page', location.pathname);
+      btn.disabled = true; note.textContent = 'Sending…';
+      fetch(cfg.interestFormAction, { method: 'POST', mode: 'no-cors', body: data })
+        .then(function () {
+          form.reset();
+          note.textContent = 'Request received. Thanks, patriot! We’ll pass it along.';
+          if (window.gtag) gtag('event', 'generate_lead', { form_name: 'retail_request' });
+        })
+        .catch(function () { note.textContent = 'Something went wrong. Please try again.'; })
+        .then(function () { btn.disabled = false; });
+    });
+  });
+
   // ===== Scroll animations: reveals, count-up stats, stamp slams =====
   // Only touches things below the fold at load, so nothing flashes or hides
   // if the script fails. Skipped entirely for "reduce motion" users.
@@ -98,7 +131,7 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
 
     // 1. Fade/slide reveals, staggered within each group
-    var sel = '.section-head, .news-card, .flavor-card, .stats, .split > :not(.stamp-wrap), .cta-card, .og-faq-head, .og-faq-item, ' +
+    var sel = '.section-head, .request-form, .request-intro, .news-card, .flavor-card, .stats, .split > :not(.stamp-wrap), .cta-card, .og-faq-head, .og-faq-item, ' +
               '.product-media, .product-info, .nutrition-wrap > *, .xsell a, .memorial .container > *, .closing .container > *, ' +
               '.section > .container > h2.display';
     var seen = [];
