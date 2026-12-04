@@ -572,3 +572,6 @@ main > .section:not(.section-bone):not(.section-red):not(.news-hero),
 .request-form .consent a, .signup-fine a { color: inherit; text-decoration: underline; }
 .signup-fine { margin: 8px 0 0; font-size: 14px; color: var(--navy); opacity: .85; }
 /* ===== END privacy ===== */
+
+/* Spotted in the wild: two stacked buttons read cleanly on phones */
+@media (max-width: 640px) { .cta-outline .btn { width: 100%; padding: 0 16px; text-align: center; } }

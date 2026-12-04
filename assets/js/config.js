@@ -25,7 +25,7 @@ window.OG_CONFIG = {
   interestFormAction: "https://script.google.com/macros/s/AKfycbw486YyLF0OW1hudQYwLuHYx9oCmRsXwWrWxu44AMELJNiwdUjulYqe2eS6X7tHxBWbPg/exec",
 
   // Where wholesale / retail inquiries go (shown as an email link).
-  contactEmail: "",
+  contactEmail: "drink@olglory.com",
 
   // Social profiles. Empty links are hidden automatically.
   social: {
