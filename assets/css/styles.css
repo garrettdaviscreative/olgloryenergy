@@ -564,3 +564,11 @@ main > .section:not(.section-bone):not(.section-red):not(.news-hero),
 }
 .section-bone .text-red { text-shadow: none; } /* the navy edge is only for textured blue sections */
 /* ===== END request form ===== */
+
+/* ===== Privacy page + form fine print ===== */
+.privacy-page .post-body { padding-top: 16px; }
+.privacy-page .post-body h2 { font-size: clamp(28px, 3.4vw, 38px); margin-top: 40px; }
+.privacy-page .post-body strong { color: var(--white); }
+.request-form .consent a, .signup-fine a { color: inherit; text-decoration: underline; }
+.signup-fine { margin: 8px 0 0; font-size: 14px; color: var(--navy); opacity: .85; }
+/* ===== END privacy ===== */

@@ -14,10 +14,10 @@ window.OG_CONFIG = {
     "mixed-berry": ""
   },
 
-  // Email signup. Paste a form endpoint from Formspree, Mailchimp,
-  // Klaviyo or similar. Empty = the form shows a "coming soon" note
-  // and does NOT save anything.
-  newsletterAction: "",
+  // "Report for duty" email signup → "Email signups" tab of the same
+  // Google Sheet (same Apps Script web app as the request form).
+  // Empty = the form shows a "coming soon" note and does NOT save anything.
+  newsletterAction: "https://script.google.com/macros/s/AKfycbw486YyLF0OW1hudQYwLuHYx9oCmRsXwWrWxu44AMELJNiwdUjulYqe2eS6X7tHxBWbPg/exec",
 
   // "Request Ol' Glory near you" form → Google Sheet.
   // Paste the Apps Script web app URL (ends in /exec). Empty = the form

@@ -58,18 +58,17 @@
         note.textContent = 'Signups open soon. Check back shortly.';
         return;
       }
+      if (form.company_website && form.company_website.value) { form.reset(); note.textContent = 'You’re in. Welcome to the crew.'; return; }
+      var data = new URLSearchParams(new FormData(form));
+      data.append('page', location.pathname);
       note.textContent = 'Sending…';
-      fetch(cfg.newsletterAction, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(form)
-      }).then(function (res) {
-        if (!res.ok) throw new Error('bad status');
-        form.reset();
-        note.textContent = 'You’re in. Welcome to the crew.';
-      }).catch(function () {
-        note.textContent = 'Something went wrong. Please try again.';
-      });
+      fetch(cfg.newsletterAction, { method: 'POST', mode: 'no-cors', body: data })
+        .then(function () {
+          form.reset();
+          note.textContent = 'You’re in. Welcome to the crew.';
+          if (window.gtag) gtag('event', 'sign_up', { method: 'email_list' });
+        })
+        .catch(function () { note.textContent = 'Something went wrong. Please try again.'; });
     });
   });
 
