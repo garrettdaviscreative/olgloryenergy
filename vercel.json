@@ -4,7 +4,24 @@
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/citrus-zero",
+      "destination": "/mixed-berry-zero",
+      "permanent": true
+    },
+    {
+      "source": "/citrus-zero.html",
+      "destination": "/mixed-berry-zero",
+      "permanent": true
     }
   ]
 }

@@ -10,7 +10,7 @@ window.OG_CONFIG = {
   // Empty = the button shows "Online ordering coming soon".
   buyLinks: {
     "citrus": "",
-    "citrus-zero": "",
+    "mixed-berry-zero": "",
     "mixed-berry": ""
   },
 
